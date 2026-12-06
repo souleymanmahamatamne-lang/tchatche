@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tchatche</title>
+<meta name="theme-color" content="#075E54">
+<link rel="manifest" href="manifest.json">
+</head>
+<body style="font-family:Arial,sans-serif;text-align:center;padding-top:30vh;color:#075E54">
+<h2>Tchatche</h2>
+<p>Chargement...</p>
+<script>
+window.__x = function(P, addTr){
+  P.push([
+`function addReactionChips(box){`,
+`function guessLang(t){
+  if (/[\u0600-\u06FF]/.test(t)) return "ar-SA";
+  if (/[\u4e00-\u9fff]/.test(t)) return "zh-CN";
+  if (/[\u0900-\u097F]/.test(t)) return "hi-IN";
+  return "fr-FR";
+}
+function speakMsg(text){
+  try {
+    const s = window.speechSynthesis;
+    if (!s) { alert("Lecture vocale non disponible sur ce téléphone."); return; }
+    if (s.speaking || s.pending) { s.cancel(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = guessLang(text);
+    u.rate = 0.9;
+    s.speak(u);
+  } catch(e){}
+}
+function addReactionChips(box){`
+  ]);
+  P.push([
+`    if (!it) return;
+    if (it.fwd) {`,
+`    if (!it) return;
+    if (it.text && !it.audio && !capLocked(it)) {
+      const sp = document.createElement("button");
+      sp.textContent = "🔊";
+      sp.style.cssText = "background:#e7f3ef;border:none;border-radius:16px;padding:4px 12px;font-size:20px;margin:4px 6px 0 0;float:left";
+      sp.onclick = function(e){ e.stopPropagation(); speakMsg(it.text); };
+      div.insertBefore(sp, div.querySelector(".t"));
+    }
+    if (it.fwd) {`
+  ]);
+  addTr("\nLecture vocale non disponible sur ce téléphone.|Voice reading is not available on this phone.|القراءة الصوتية غير متاحة على هذا الهاتف.|此手机不支持语音朗读。|इस फ़ोन पर आवाज़ में पढ़ना उपलब्ध नहीं है।");
+};
+var END = "</scr" + "ipt>";
+fetch("index47.html").then(function(r){ return r.text(); }).then(function(t){
+  var a = t.indexOf("<script>") + 8, b = t.lastIndexOf(END);
+  var code = t.slice(a, b);
+  var k = code.lastIndexOf("\nPromise.all([");
+  code = code.slice(0, k) + "\nwindow.__x(P, function(s){ EXTRA += s; });" + code.slice(k);
+  (new Function(code))();
+}).catch(function(){ location.href = "index47.html"; });
+</script>
+</body>
+</html>
